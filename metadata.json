@@ -1,0 +1,8 @@
+{
+  "name": "ShopDemo Storefront & Diagnostics",
+  "description": "Hardware storefront with live SentinelAI telemetry monitoring, checkout activity feed, and interactive backend anomaly simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

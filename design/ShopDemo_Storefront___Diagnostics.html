@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopDemo Storefront &amp; Diagnostics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c9ffae9636685c84===../../design-systems/shopdemo/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002114',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'background': '#0F172A',
+        'on-background': '#DAE2FD',
+        'surface': '#0F172A',
+        'surface-container-lowest': '#090F1E',
+        'surface-container-low': '#1E293B',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#273549',
+        'surface-container-highest': '#334155',
+        'on-surface': '#DAE2FD',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#334155',
+        'emerald-badge': '#10B981',
+        'crimson-badge': '#EF4444',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'row-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'row-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'row-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Mulish:wght@700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes rowEnter {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-row-enter {
+      animation: rowEnter 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-outline-variant bg-surface-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+        <!-- Left: ShopDemo logo + Monitored by SentinelAI badge -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+            </div>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              ShopDemo
+            </span>
+          </div>
+
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-secondary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm">Monitored by SentinelAI</span>
+          </span>
+        </div>
+
+        <!-- Right: Live System Health Indicator -->
+        <div id="system-health-pill" role="status" class="inline-flex flex-wrap items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-surface-container-lowest border border-emerald-badge font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">
+          <span class="text-on-surface-variant">
+            API: <strong id="health-latency" class="text-on-surface font-semibold">42ms</strong>
+          </span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span class="text-on-surface-variant">
+            Worker CPU: <strong id="health-cpu" class="text-on-surface font-semibold">6%</strong>
+          </span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span id="health-dot" class="w-2 h-2 rounded-full bg-emerald-badge" aria-hidden="true"></span>
+            <span class="text-on-surface-variant">Status:</span>
+            <strong id="health-status" class="text-primary font-semibold">HEALTHY</strong>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Section Layout: Left 65% Storefront / Right 35% Anomaly Panel -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-[13fr_7fr] gap-gutter-2xl items-start">
+
+        <!-- Left Column (65%): Customer Storefront & Activity Feed -->
+        <section class="flex flex-col gap-gutter-2xl min-w-0">
+
+          <!-- Product Grid (4 Clean Product Cards) -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                Hardware Storefront
+              </h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+                Endpoint: POST /api/checkout
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+
+              <!-- Product 1 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+                <div class="aspect-[4/3] w-full bg-surface-container-lowest overflow-hidden border-b border-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNe62IYHmbSfFzUe-_FSa-QV7gdqRHtaI6C3Ou2g5ktrSRZAVeTlNda8lgFRvHfTO7UJ7Md68qYtgD6A61V1c2yMnQrL3BzYJY2PuHQ4MFhiU3I7sqVBO3F0fJ5pYqw98DZqDbyxFhb3hc6UttcWqA8NhkR7nzkrnpVrZ6qjc8KF-OICXe4yUQXkCFier4daeefJwkXjLM8lEKjL9JkgpyZheSzdacNRAFqG-0mkvGtZlcjAWtUtWfug" alt="Wireless Mechanical Keyboard" class="w-full h-full object-cover" data-stitch-original-src="68a933bfe96f7f5a===../../images/product_keyboard.jpg">
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-lg">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+                      Wireless Mechanical Keyboard
+                    </h2>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0">
+                      $89
+                    </span>
+                  </div>
+                  <button type="button" data-buy-product="Wireless Mechanical Keyboard" data-buy-price="89" class="buy-now-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_cart_checkout</span>
+                    <span data-design-text-token="label-lg">Buy Now</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Product 2 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+                <div class="aspect-[4/3] w-full bg-surface-container-lowest overflow-hidden border-b border-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_5i2K_9kI8DaBcYXqK7wn4bDX33vjenZid4VhxOYJ0VwOhdOxbxdhoX_UHcFpHhsE5sm-suamx7zPajwlVCFIlc-L0RX5O3W4kHdzK5uqmiQjvTtDXM4hCWQehWEsr5VfHhhw3TPQ8stIl4fMPg81WLrZi5xPOa5al59le_r2DQX_YL7uliqc1ouqFokfOx3rabUp3u3IUElNOD7io_P2vakpDWXD0F7CGuGkm1EztW--xChKQg" alt="4K Webcam" class="w-full h-full object-cover" data-stitch-original-src="1e1f53455101b73f===../../images/product_webcam.jpg">
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-lg">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+                      4K Webcam
+                    </h2>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0">
+                      $129
+                    </span>
+                  </div>
+                  <button type="button" data-buy-product="4K Webcam" data-buy-price="129" class="buy-now-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_cart_checkout</span>
+                    <span data-design-text-token="label-lg">Buy Now</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Product 3 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+                <div class="aspect-[4/3] w-full bg-surface-container-lowest overflow-hidden border-b border-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD21Tof0cpThKJhkCxioq98bgwgMFaU1GpkZuFeRW1954_1VAEEBR1bjOoDVIWKm8dteulCgQ6ljhvIhewCKBNTs0tcvHLBzLCNx_Oj_H5RfZZuvWAzng3aO5txArAP2NQ0bbVe3S6VoRdyMrm4A4AVw8g3QlZ0O8rZfIAP2y2KSXPO3haGIi4uhUKxmr3ZQKg6ReecDrPWTb2FaPsGI2s25xzAIA-GI37n0WKa7cWSPOeD5ic" alt="USB-C Docking Station" class="w-full h-full object-cover" data-stitch-original-src="076f812efdb5ad22===../../images/product_dock.jpg">
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-lg">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+                      USB-C Docking Station
+                    </h2>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0">
+                      $75
+                    </span>
+                  </div>
+                  <button type="button" data-buy-product="USB-C Docking Station" data-buy-price="75" class="buy-now-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_cart_checkout</span>
+                    <span data-design-text-token="label-lg">Buy Now</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Product 4 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+                <div class="aspect-[4/3] w-full bg-surface-container-lowest overflow-hidden border-b border-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnzxUNBcsQANxdYjWjTETQu0GdYF2tr8rodpC1xmP_JQQqV2HQpyrAkOuOTMGcD16rGrqPntgB3cAQ1OVcBJQzOTmhFh2d1SKR5cnKrcoxrk672jOlsTmcQVvAdPgx9Tlbm1KAmT4dB2uUBBR0wWzMa1orzgy4nvv6lVLqOEXKp8qI85VHugi8kEughsQBSOAAu8sLfutLrT_yglPV8wgn8DKQ6qoyJOKdUME5wiZN0zCbEmCbSnYW9Q4" alt="Noise-Canceling Headphones" class="w-full h-full object-cover" data-stitch-original-src="1c06a5b39bbde4f6===../../images/product_headphones.jpg">
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-lg">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+                      Noise-Canceling Headphones
+                    </h2>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0">
+                      $199
+                    </span>
+                  </div>
+                  <button type="button" data-buy-product="Noise-Canceling Headphones" data-buy-price="199" class="buy-now-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_cart_checkout</span>
+                    <span data-design-text-token="label-lg">Buy Now</span>
+                  </button>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Live Order & API Activity Feed -->
+          <div class="rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <header class="px-gutter-xl py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">receipt_long</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Order &amp; API Activity Feed
+                </h2>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+                POST /api/checkout
+              </span>
+            </header>
+
+            <ul id="activity-feed" class="divide-y divide-outline-variant bg-surface-container-lowest max-h-64 overflow-y-auto font-mono text-mono-sm tabular-nums">
+              <li class="px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-2 h-2 rounded-full bg-emerald-badge shrink-0" aria-hidden="true"></span>
+                  <span class="text-on-surface">Order #4012 — <span class="text-primary">200 OK</span> — 45ms</span>
+                </div>
+                <span class="text-on-surface-variant">Wireless Mechanical Keyboard ($89)</span>
+              </li>
+              <li class="px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-2 h-2 rounded-full bg-emerald-badge shrink-0" aria-hidden="true"></span>
+                  <span class="text-on-surface">Order #4011 — <span class="text-primary">200 OK</span> — 39ms</span>
+                </div>
+                <span class="text-on-surface-variant">USB-C Docking Station ($75)</span>
+              </li>
+              <li class="px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-2 h-2 rounded-full bg-emerald-badge shrink-0" aria-hidden="true"></span>
+                  <span class="text-on-surface">Order #4010 — <span class="text-primary">200 OK</span> — 44ms</span>
+                </div>
+                <span class="text-on-surface-variant">Noise-Canceling Headphones ($199)</span>
+              </li>
+            </ul>
+          </div>
+
+        </section>
+
+        <!-- Right Column (35%): Presenter Anomaly Trigger Panel -->
+        <aside class="flex flex-col gap-gutter-xl min-w-0">
+
+          <article class="rounded-md bg-surface-container border border-outline-variant p-gutter-2xl flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-warning text-headline-md" aria-hidden="true">bug_report</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Simulate Production Anomalies
+                </h2>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Trigger live backend faults to observe SentinelAI telemetry degradation and checkout failures.
+              </p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Amber Button: Trigger Runaway Report Worker -->
+              <button id="btn-runaway-cpu" type="button" class="w-full rounded bg-warning text-on-warning px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <span class="flex items-center gap-gutter-sm text-left">
+                  <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">speed</span>
+                  <span data-design-text-token="label-lg">Trigger Runaway Report Worker</span>
+                </span>
+                <span class="font-mono text-mono-sm shrink-0">CPU 95%+</span>
+              </button>
+
+              <!-- Red Button: Trigger Memory Leak & DB Lock -->
+              <button id="btn-memory-lock" type="button" class="w-full rounded bg-error-container border border-crimson-badge text-on-error-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <span class="flex items-center gap-gutter-sm text-left">
+                  <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">memory</span>
+                  <span data-design-text-token="label-lg">Trigger Memory Leak &amp; DB Lock</span>
+                </span>
+                <span class="font-mono text-mono-sm shrink-0">500 ERR</span>
+              </button>
+
+              <!-- Neutral Slate Button: Manual Reset -->
+              <button id="btn-manual-reset" type="button" class="w-full rounded bg-surface-container-highest border border-outline-variant text-on-surface px-gutter-lg py-gutter-md flex items-center justify-center gap-gutter-sm font-label text-label-lg hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restart_alt</span>
+                <span data-design-text-token="label-lg">Manual Reset</span>
+              </button>
+            </div>
+
+            <!-- Small status box at the bottom -->
+            <div class="rounded bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md font-mono text-mono-sm tabular-nums">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="text-on-surface-variant">Active Fault:</span>
+                <strong id="active-fault-label" class="text-primary font-semibold">NONE</strong>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="text-on-surface-variant">Worker PID:</span>
+                <strong id="worker-pid-label" class="text-on-surface font-semibold">4102</strong>
+              </div>
+            </div>
+          </article>
+
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeFault = 'NONE'; // 'NONE' | 'RUNAWAY_CPU' | 'MEMORY_DB_LOCK'
+      var nextOrderId = 4013;
+
+      var healthPill = document.getElementById('system-health-pill');
+      var healthLatency = document.getElementById('health-latency');
+      var healthCpu = document.getElementById('health-cpu');
+      var healthDot = document.getElementById('health-dot');
+      var healthStatus = document.getElementById('health-status');
+
+      var activeFaultLabel = document.getElementById('active-fault-label');
+      var activityFeed = document.getElementById('activity-feed');
+
+      var btnRunaway = document.getElementById('btn-runaway-cpu');
+      var btnMemoryLock = document.getElementById('btn-memory-lock');
+      var btnReset = document.getElementById('btn-manual-reset');
+      var buyButtons = document.querySelectorAll('.buy-now-btn');
+
+      function updateHealthBar() {
+        healthPill.classList.remove('border-emerald-badge', 'border-crimson-badge');
+        healthDot.classList.remove('bg-emerald-badge', 'bg-crimson-badge');
+        healthStatus.classList.remove('text-primary', 'text-error');
+        activeFaultLabel.classList.remove('text-primary', 'text-warning', 'text-error');
+
+        if (activeFault === 'NONE') {
+          healthPill.classList.add('border-emerald-badge');
+          healthDot.classList.add('bg-emerald-badge');
+          healthStatus.classList.add('text-primary');
+          healthStatus.textContent = 'HEALTHY';
+          healthLatency.textContent = '42ms';
+          healthCpu.textContent = '6%';
+          activeFaultLabel.classList.add('text-primary');
+          activeFaultLabel.textContent = 'NONE';
+        } else if (activeFault === 'RUNAWAY_CPU') {
+          healthPill.classList.add('border-crimson-badge');
+          healthDot.classList.add('bg-crimson-badge');
+          healthStatus.classList.add('text-error');
+          healthStatus.textContent = 'DEGRADED';
+          healthLatency.textContent = '2,180ms';
+          healthCpu.textContent = '97%';
+          activeFaultLabel.classList.add('text-warning');
+          activeFaultLabel.textContent = 'RUNAWAY_WORKER';
+        } else {
+          healthPill.classList.add('border-crimson-badge');
+          healthDot.classList.add('bg-crimson-badge');
+          healthStatus.classList.add('text-error');
+          healthStatus.textContent = 'CRITICAL';
+          healthLatency.textContent = '2,140ms';
+          healthCpu.textContent = '84%';
+          activeFaultLabel.classList.add('text-error');
+          activeFaultLabel.textContent = 'MEM_LEAK_DB_LOCK';
+        }
+      }
+
+      function appendOrderEvent(productName, price) {
+        var orderNum = nextOrderId++;
+        var li = document.createElement('li');
+        li.className = 'px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm animate-row-enter';
+
+        var dotClass = 'bg-emerald-badge';
+        var summaryHtml = '';
+
+        if (activeFault === 'NONE') {
+          var okMs = 38 + Math.floor(Math.random() * 14);
+          healthLatency.textContent = okMs + 'ms';
+          summaryHtml = 'Order #' + orderNum + ' — <span class="text-primary">200 OK</span> — ' + okMs + 'ms';
+        } else if (activeFault === 'RUNAWAY_CPU') {
+          var slowMs = 2040 + Math.floor(Math.random() * 280);
+          dotClass = 'bg-warning';
+          healthLatency.textContent = slowMs.toLocaleString() + 'ms';
+          summaryHtml = 'Order #' + orderNum + ' — <span class="text-warning">200 SLOW</span> — ' + slowMs.toLocaleString() + 'ms';
+        } else {
+          var errMs = 2110 + Math.floor(Math.random() * 140);
+          dotClass = 'bg-crimson-badge';
+          healthLatency.textContent = errMs.toLocaleString() + 'ms';
+          summaryHtml = 'Order #' + orderNum + ' — <span class="text-error">500 DB Lock Timeout</span> — ' + errMs.toLocaleString() + 'ms';
+        }
+
+        li.innerHTML =
+          '<div class="flex items-center gap-gutter-md">' +
+            '<span class="w-2 h-2 rounded-full ' + dotClass + ' shrink-0" aria-hidden="true"></span>' +
+            '<span class="text-on-surface">' + summaryHtml + '</span>' +
+          '</div>' +
+          '<span class="text-on-surface-variant">' + productName + ' ($' + price + ')</span>';
+
+        activityFeed.insertBefore(li, activityFeed.firstChild);
+        if (activityFeed.children.length > 20) {
+          activityFeed.removeChild(activityFeed.lastChild);
+        }
+      }
+
+      buyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          appendOrderEvent(
+            btn.getAttribute('data-buy-product'),
+            btn.getAttribute('data-buy-price')
+          );
+        });
+      });
+
+      btnRunaway.addEventListener('click', function () {
+        activeFault = 'RUNAWAY_CPU';
+        updateHealthBar();
+      });
+
+      btnMemoryLock.addEventListener('click', function () {
+        activeFault = 'MEMORY_DB_LOCK';
+        updateHealthBar();
+      });
+
+      btnReset.addEventListener('click', function () {
+        activeFault = 'NONE';
+        updateHealthBar();
+      });
+    })();
+  </script>
+
+
+</body></html>
